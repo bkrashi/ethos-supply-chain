@@ -336,3 +336,32 @@ body.deliberating input[type=range] { pointer-events: none; opacity: 0.55; }
 .mc-tornado b { font-family: var(--mono); font-size: 11px; text-align: right; }
 .mc-spark { width: 110px; height: 32px; }
 @media (max-width: 800px) { .mc-grid2, .mc-findings { grid-template-columns: 1fr; } .mc-table { font-size: 11.5px; } }
+
+/* ───────── Two-island game ───────── */
+.modal.game .modal-card { width: min(1240px, 97vw); }
+.g-rules { padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: #cfe2f2; margin: 6px 0 16px; }
+.g-teams { display: grid; grid-template-columns: 1fr 220px 1fr; gap: 16px; align-items: start; }
+.g-team { padding: 14px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--tc) 45%, transparent); background: color-mix(in srgb, var(--tc) 5%, transparent); }
+.g-name { width: 100%; background: transparent; border: none; border-bottom: 1px dashed color-mix(in srgb, var(--tc) 50%, transparent); color: var(--tc); font: 600 18px var(--sans); padding: 2px 0 4px; }
+.g-team .fine { margin: 6px 0 10px; }
+.g-sl { display: block; margin: 8px 0; font-size: 12.5px; }
+.g-sl span { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.g-sl output { font-family: var(--mono); color: var(--tc); }
+.g-sl input[type=range] { background: linear-gradient(90deg, var(--tc), rgba(255,255,255,.1)); }
+.g-mid { display: flex; flex-direction: column; gap: 10px; align-items: stretch; text-align: center; padding-top: 30px; }
+.g-mid .rebuild { justify-content: center; }
+.g-pact { font-size: 13px; padding: 8px; border: 1px solid var(--line-2); border-radius: 10px; }
+.g-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin: 10px 0; }
+.g-month { position: relative; height: 110px; border-radius: 8px; border: 1px solid var(--line); display: flex; gap: 4px; align-items: flex-end; justify-content: center; padding: 18px 6px 6px; opacity: .3; transition: opacity .3s; }
+.g-month.on { opacity: 1; }
+.g-month span { position: absolute; top: 3px; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: var(--muted); }
+.g-month em { position: absolute; bottom: -2px; left: 0; right: 0; text-align: center; font-style: normal; font-size: 13px; transform: translateY(100%); }
+.g-bar { width: 38%; height: var(--h, 0%); background: var(--tc); border-radius: 3px 3px 0 0; transition: height .35s; }
+.g-bar.short { background: repeating-linear-gradient(135deg, var(--tc) 0 4px, #ff3d6e 4px 8px); }
+.g-feed { list-style: none; padding: 0; margin: 26px 0 10px; font-size: 13px; display: flex; flex-direction: column; gap: 5px; }
+.g-feed li { padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.03); border-left: 3px solid var(--line-2); animation: rise .4s both; }
+.g-feed li b { font-family: var(--mono); color: var(--muted); margin-right: 6px; }
+.g-feed .ev-quota, .g-feed .ev-exposed { border-color: var(--bad); } .g-feed .ev-found, .g-feed .ev-fixed { border-color: var(--good); } .g-feed .ev-env { border-color: var(--warn); } .g-feed .ev-redtape, .g-feed .ev-port { border-color: var(--simulated); }
+.g-scoretable td.g-win::after { content: ' ★'; color: var(--warn); }
+.g-scoretable td, .g-scoretable th { font-size: 14px; }
+@media (max-width: 900px) { .g-teams { grid-template-columns: 1fr; } .g-mid { padding-top: 0; } .g-months { grid-template-columns: repeat(6, 1fr); } }

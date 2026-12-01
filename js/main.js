@@ -31,7 +31,14 @@ let rebuilt = false;
 let follow = true;
 let selected = null;
 
-const scene = createScene($('#world'), { onSelect: (id) => openInspector(id) });
+// If WebGL is unavailable (old or locked-down machines), keep every panel working without the 3D view.
+let scene;
+try { scene = createScene($('#world'), { onSelect: (id) => openInspector(id) }); }
+catch (err) {
+  console.warn('[ETHOS] 3D view unavailable, continuing without it', err);
+  $('#world').innerHTML = '<p style="position:absolute;inset:0;display:grid;place-items:center;color:#8fa6bd;font:14px sans-serif">3D view unavailable on this device. The panels, stress test and game still work.</p>';
+  scene = new Proxy({}, { get: () => () => {} });
+}
 scene.setLabels((id, el) => {
   $('.nl-name', el).textContent = nodeById[id].name;
   const types = [...new Set(evidenceForNode(id).map(e => e.type))];
@@ -331,6 +338,13 @@ async function openStressTest() {
 }
 $('#btnStress').addEventListener('click', openStressTest);
 if (new URLSearchParams(location.search).has('stress')) { $('#intro').classList.add('gone'); openStressTest(); }
+async function openGame() {
+  openModal('<p class="lede">Setting up the two-island game…</p>', 'wide game');
+  const { renderGame } = await import('./sim/game-ui.js');
+  renderGame(modalBody);
+}
+$('#btnGame').addEventListener('click', openGame);
+if (new URLSearchParams(location.search).has('game')) { $('#intro').classList.add('gone'); openGame(); }
 
 $('#btnEvidence').addEventListener('click', () => {
   const groups = Object.keys(EVIDENCE_TYPES).map(type => `

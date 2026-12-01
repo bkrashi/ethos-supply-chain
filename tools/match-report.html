@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>ETHOS two-team report</title>
+<body style="font:13px monospace;white-space:pre-wrap"><pre id="out">running…</pre>
+<script type="module">
+import * as MP from '../js/sim/multiplayer.js';
+const qs = new URLSearchParams(location.search), n = Number(qs.get('n')) || 500;
+const N = { ...MP.DEFAULT_TEAMS.north }, S = { ...MP.DEFAULT_TEAMS.south };
+const t0 = performance.now();
+const { base, insights } = MP.matchInsights(N, S, { n, pact: qs.has('pact') });
+const r3 = (k, v) => typeof v === 'number' ? Math.round(v * 1000) / 1000 : v;
+const one = MP.playYear(N, S, MP.drawMatchWorld((await import('../js/sim/montecarlo.js')).rng(7)), { log: true });
+document.getElementById('out').textContent = JSON.stringify({ ms: Math.round(performance.now() - t0), base, insights, sampleYear: { north: { ...one.north, months: undefined }, south: { ...one.south, months: undefined }, events: one.events } }, r3, 1);
+</script>
