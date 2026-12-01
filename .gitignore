@@ -1,3 +1,7 @@
 .DS_Store
 node_modules/
 .env
+
+# Licensed third-party data (Sayari) - never commit
+data/private/
+_harness.html
