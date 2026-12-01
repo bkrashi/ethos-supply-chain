@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>ETHOS Monte Carlo report</title>
+<body style="font:13px monospace;white-space:pre-wrap;background:#fff;color:#000"><pre id="out">running…</pre>
+<script type="module">
+// Runs the same engine the site uses and prints the analysis as JSON (for the write-up / grading).
+import * as MC from '../js/sim/montecarlo.js';
+const qs = new URLSearchParams(location.search); const n = Number(qs.get('n')) || 500; const opts = { linkQuotaPrice: qs.has('link') };
+const t0 = performance.now();
+const { worlds, res } = MC.runStrategies(n, undefined, undefined, opts);
+const S = MC.summarise(res);
+const D = Object.fromEntries(Object.keys(res).map(k => [k, MC.drivers(worlds, res[k])]));
+const X = MC.explore(n, undefined, opts);
+const U = MC.usefulRanges(X);
+const M = MC.marginals(X);
+const F = MC.findings(worlds, res, S);
+const A = MC.isolatedVerdicts(S);
+const r3 = (v) => typeof v === 'number' ? Math.round(v * 1000) / 1000 : v;
+document.getElementById('out').textContent = JSON.stringify({ n, opts, ms: Math.round(performance.now() - t0), summary: S, drivers: D, useful: U, marginals: M, findings: F, agents: A }, (k, v) => r3(v), 1);
+</script>

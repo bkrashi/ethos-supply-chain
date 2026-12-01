@@ -324,6 +324,14 @@ function openEvidence(id) {
   </div>`, 'narrow');
 }
 
+async function openStressTest() {
+  openModal('<p class="lede">Running 500 possible years across two markets…</p>', 'wide');
+  const { renderStressTest } = await import('./sim/mc-ui.js');
+  setTimeout(() => renderStressTest(modalBody, { n: 500 }), 30);
+}
+$('#btnStress').addEventListener('click', openStressTest);
+if (new URLSearchParams(location.search).has('stress')) { $('#intro').classList.add('gone'); openStressTest(); }
+
 $('#btnEvidence').addEventListener('click', () => {
   const groups = Object.keys(EVIDENCE_TYPES).map(type => `
     <section class="locker-group ${type}">
